@@ -1,65 +1,147 @@
+"use client";
+
 import Image from "next/image";
+import { useState } from "react";
+
+const logoHorizontalBlack =
+  "/Texas Tailored Concrete_Final Files/Black/Horizontal_Black/TexasTailoredConcrete_Horizontal_Black.png";
+
+const logoStackedBlack =
+  "/Texas Tailored Concrete_Final Files/Black/Stacked_Black/TexasTailoredConcrete_StackedLogo_Black.png";
+
+const logoIconBlack =
+  "/Texas Tailored Concrete_Final Files/Black/Black_Icon/TexasTailoredConcrete_Icon_Black.png";
+
+const services = [
+  "Driveway Repair",
+  "Curb Repair",
+  "Sidewalks",
+  "Patios",
+];
 
 export default function Home() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main>
+      <nav className="navbar">
+        <a href="#" className="nav-logo">
+          <Image
+            src={logoHorizontalBlack}
+            alt="Texas Tailored Concrete"
+            width={280}
+            height={80}
+            priority
+          />
+        </a>
+
+        <button
+          className="menu-button"
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle menu"
+        >
+          <span />
+          <span />
+          <span />
+        </button>
+
+<div className={`nav-menu ${menuOpen ? "open" : ""}`}>
+  <a href="#services">What We Do</a>
+  <a href="#quote">Get a Quote</a>
+  <a href="/career">Careers</a>
+  <a href="tel:+15125555555" className="nav-cta">
+    Call Now
+  </a>
+</div>
+      </nav>
+
+      <section className="hero">
+        <div className="hero-bg-mark">
+          <Image
+            src={logoIconBlack}
+            alt=""
+            width={500}
+            height={500}
+            priority
+          />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+
+        <div className="hero-content">
+          <div className="hero-logo reveal">
             <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+              src={logoStackedBlack}
+              alt="Texas Tailored Concrete"
+              width={520}
+              height={420}
+              priority
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
+          </div>
+
+          <p className="hero-kicker reveal delay-1">
+            Built clean. Finished right.
+          </p>
+
+          <h1 className="reveal delay-2">
+            Concrete work tailored for Texas homes and properties.
+          </h1>
+
+          <p className="hero-text reveal delay-3">
+            Driveway repair, curb repair, sidewalks, and patios with a clean,
+            simple process from quote to finish.
+          </p>
+
+          <div className="hero-actions reveal delay-4">
+            <a href="tel:+15125555555" className="primary-button">
+              Call Me for a Quote
+            </a>
+            <a href="#services" className="secondary-button">
+              View Services
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section className="services-section" id="services">
+        <div className="section-header reveal">
+          <p className="section-kicker">What We Do</p>
+          <h2>Simple concrete services for everyday property needs.</h2>
+        </div>
+
+        <div className="service-grid">
+          {services.map((service, index) => (
+            <article
+              className={`service-card reveal delay-${index + 1}`}
+              key={service}
+            >
+              <span>0{index + 1}</span>
+              <h3>{service}</h3>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="quote-section" id="quote">
+        <div className="quote-card reveal">
+          <Image
+            src={logoIconBlack}
+            alt=""
+            width={90}
+            height={90}
+            className="quote-icon"
+          />
+
+          <p className="section-kicker">Ready for a quote?</p>
+          <h2>Call Texas Tailored Concrete.</h2>
+          <p>
+            Tell us what you need repaired or poured, and we’ll help you figure
+            out the next step.
+          </p>
+
+          <a href="tel:+15125555555" className="primary-button">
+            Call Me for a Quote
           </a>
         </div>
-      </main>
-    </div>
+      </section>
+    </main>
   );
 }
